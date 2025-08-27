@@ -1,0 +1,42 @@
+<div class="movies-grid">
+  <div *ngFor="let movie of movies" class="movie-card">
+    <img [src]="movie.imageUrl" alt="{{ movie.title }}" class="movie-poster">
+    <div class="movie-info">
+      <h2>{{ movie.title }}</h2>
+      <p><strong>Opis:</strong> {{ movie.description }}</p>
+      <p><strong>Žanr:</strong> {{ movie.genre }}</p>
+      <p><strong>Trajanje:</strong> {{ movie.duration }} min</p>
+      <p><strong>Režiser:</strong> {{ movie.director }}</p>
+      <p><strong>Glumci:</strong> {{ movie.actors.join(', ') }}</p>
+      <p><strong>Datum izlaska:</strong> {{ movie.releaseDate | date:'longDate' }}</p>
+
+      <!-- Projekcije -->
+      <div class="projections" *ngIf="movie.projections?.length">
+        <h3>Projekcije</h3>
+        <ul>
+          <li *ngFor="let p of movie.projections">
+            📅 {{ p.dateTime | date:'short' }} – 💵 {{ p.price }} RSD – 📌 Status: {{ p.status }}
+           <button (click)="reserveProjection(movie, p)">
+              Rezerviši
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <p *ngIf="!isLoggedIn()">Prijavite se da rezervišete projekciju</p>
+
+      <!-- Recenzije -->
+      <div class="reviews" *ngIf="movie.reviews?.length">
+        <h3>Recenzije</h3>
+        <div *ngFor="let review of movie.reviews" class="review">
+          <p><strong>{{ review.userName }}</strong> ({{ review.date | date:'shortDate' }})</p>
+          <p class="stars">
+            <span *ngFor="let star of [].constructor(review.rating)">★</span>
+            <span *ngFor="let star of [].constructor(5 - review.rating)">☆</span>
+          </p>
+          <p>{{ review.comment }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

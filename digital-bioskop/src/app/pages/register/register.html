@@ -1,0 +1,54 @@
+<h1>Registracija</h1>
+
+<form (ngSubmit)="register()" class="register-form">
+  <div class="field">
+    <label>Ime:</label>
+    <input type="text" [(ngModel)]="firstName" name="firstName" required />
+  </div>
+
+  <div class="field">
+    <label>Prezime:</label>
+    <input type="text" [(ngModel)]="lastName" name="lastName" required />
+  </div>
+
+  <div class="field">
+    <label>Email:</label>
+    <input type="email" [(ngModel)]="email" name="email" required />
+  </div>
+
+  <div class="field">
+    <label>Telefon:</label>
+    <input type="text" [(ngModel)]="phone" name="phone" />
+  </div>
+
+  <div class="field">
+    <label>Adresa:</label>
+    <input type="text" [(ngModel)]="address" name="address" />
+  </div>
+
+  <div class="field">
+    <label>Korisničko ime:</label>
+    <input type="text" [(ngModel)]="username" name="username" required />
+  </div>
+
+  <div class="field">
+    <label>Lozinka:</label>
+    <input type="password" [(ngModel)]="password" name="password" required />
+  </div>
+
+  <div class="field">
+    <label>Potvrdi lozinku:</label>
+    <input type="password" [(ngModel)]="confirmPassword" name="confirmPassword" required />
+  </div>
+
+  <div class="field genres">
+    <label>Omiljeni žanrovi:</label>
+    <div *ngFor="let g of genres" class="checkbox">
+      <input type="checkbox" [checked]="favoriteGenres.includes(g)" (change)="toggleGenre(g)" />
+      <span>{{ g }}</span>
+    </div>
+  </div>
+
+  <button type="submit" class="btn-submit">Registruj se</button>
+</form>
+

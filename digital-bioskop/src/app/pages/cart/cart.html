@@ -1,0 +1,55 @@
+<div class="cart-container">
+  <h2>Moja korpa</h2>
+
+  <div *ngIf="cartItems.length === 0" class="empty">
+    <p>Korpa je prazna.</p>
+  </div>
+
+  <div *ngFor="let item of cartItems" class="cart-item">
+    <img [src]="item.movie.imageUrl" alt="{{ item.movie.title }}" class="poster" />
+
+    <div class="details">
+      <h3>{{ item.movie.title }}</h3>
+      <p>{{ item.movie.description }}</p>
+      <p><strong>Žanr:</strong> {{ item.movie.genre }}</p>
+      <p><strong>Trajanje:</strong> {{ item.movie.duration }} min</p>
+      <p><strong>Režiser:</strong> {{ item.movie.director }}</p>
+      <p><strong>Glumci:</strong> {{ item.movie.actors.join(', ') }}</p>
+      <p><strong>Datum izlaska:</strong> {{ item.movie.releaseDate }}</p>
+      <p><strong>Projekcija:</strong> {{ item.projection.dateTime }}</p>
+      <p><strong>Cena:</strong> {{ item.projection.price }} RSD</p>
+      <p><strong>Status:</strong> {{ item.projection.status }}</p>
+
+      <!-- Forma za review -->
+      <div class="review-section" *ngIf="item.canReview">
+        <h4>Ocenite film: {{ item.movie.title }}</h4>
+        <label>
+           Ocena (1-5):
+          <input type="number" min="1" max="5" [(ngModel)]="item.selectedRating" />
+        </label>
+
+      <div class="stars">
+       <span *ngFor="let star of [1,2,3,4,5]" [class.filled]="star <= (item.selectedRating || 0)">
+         ★
+        </span>
+      </div>
+        <textarea [(ngModel)]="item.comment" placeholder="Ostavite komentar"></textarea>
+        <button (click)="submitReview(item)">Pošalji recenziju</button>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="remove"
+        *ngIf="item.projection.status === 'gledano' || item.projection.status === 'otkazano'"
+        (click)="removeFromCart(item.projection.id)">
+        Ukloni
+      </button>
+      <button class="watch" (click)="markAsWatched(item)" *ngIf="item.projection.status === 'rezervisano'">🎬 Gledano</button>
+      <button class="cancel" (click)="cancelReservation(item.projection.id)" *ngIf="item.projection.status === 'rezervisano'">🚫 Otkaži</button>
+    </div>
+  </div>
+
+  <div class="total" *ngIf="cartItems.length > 0">
+    <h3>Ukupno: {{ totalPrice }} RSD</h3>
+  </div>
+</div>

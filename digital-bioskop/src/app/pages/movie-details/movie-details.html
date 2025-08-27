@@ -1,0 +1,27 @@
+<div *ngIf="movie">
+  <h1>{{ movie.title }}</h1>
+  <p>{{ movie.description }}</p>
+  <p><strong>Žanr:</strong> {{ movie.genre }}</p>
+  <p><strong>Trajanje:</strong> {{ movie.duration }} min</p>
+  <p><strong>Režiser:</strong> {{ movie.director }}</p>
+  <p><strong>Glumci:</strong> {{ movie.actors.join(', ') }}</p>
+  <p><strong>Datum izlaska:</strong> {{ movie.releaseDate }}</p>
+
+  <h3>Projekcije:</h3>
+  <ul>
+    <li *ngFor="let proj of movie.projections">
+      Datum i vreme: {{ proj.dateTime }} | Cena: {{ proj.price }} RSD
+      <button (click)="addToCart(proj)">Dodaj u korpu</button>
+    </li>
+  </ul>
+
+  <h3>Recenzije:</h3>
+  <ul>
+    <li *ngFor="let review of movie.reviews">
+      Ocena: {{ review.rating }} | Komentar: {{ review.comment }}
+    </li>
+  </ul>
+
+  <a routerLink="/movies">Nazad na listu filmova</a>
+</div>
+

@@ -1,0 +1,46 @@
+<div class="profile-container" *ngIf="user">
+  <h2>Profil korisnika</h2>
+
+  <div class="field">
+    <label>Ime:</label>
+    <input [(ngModel)]="user.firstName" [readonly]="!editMode" />
+  </div>
+
+  <div class="field">
+    <label>Prezime:</label>
+    <input [(ngModel)]="user.lastName" [readonly]="!editMode" />
+  </div>
+
+  <div class="field">
+    <label>Email:</label>
+    <input [(ngModel)]="user.email" [readonly]="!editMode" />
+  </div>
+
+  <div class="field">
+    <label>Telefon:</label>
+    <input [(ngModel)]="user.phone" [readonly]="!editMode" />
+  </div>
+
+  <div class="field">
+    <label>Adresa:</label>
+    <input [(ngModel)]="user.address" [readonly]="!editMode" />
+  </div>
+
+  <div class="field">
+    <label>Omiljeni žanrovi:</label>
+    <div *ngIf="editMode" class="genres-checkboxes">
+      <label *ngFor="let g of allGenres">
+        <input type="checkbox" [checked]="user.favoriteGenres.includes(g)" (change)="toggleGenre(g)" />
+        {{ g }}
+      </label>
+    </div>
+    <div *ngIf="!editMode">
+      {{ user.favoriteGenres.join(', ') }}
+    </div>
+  </div>
+
+  <button *ngIf="!editMode" (click)="toggleEdit()">Izmeni</button>
+  <button *ngIf="editMode" (click)="saveChanges()">Sačuvaj</button>
+</div>
+
+

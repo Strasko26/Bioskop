@@ -1,0 +1,116 @@
+<h1>Pretraga filmova</h1>
+
+<form (ngSubmit)="search()" class="search-form">
+
+  <!-- Tekstualni filteri -->
+  <div class="field">
+    <label>Naziv:</label>
+    <input [(ngModel)]="title" name="title" />
+  </div>
+
+  <div class="field">
+    <label>Opis:</label>
+    <input [(ngModel)]="description" name="description" />
+  </div>
+
+  <!-- Žanrovi (checkbox) -->
+  <div class="field">
+    <label>Žanrovi:</label>
+    <div class="checkbox-group">
+      <label *ngFor="let g of genres">
+        <input type="checkbox" [value]="g" (change)="onGenreChange($event)" /> {{ g }}
+      </label>
+    </div>
+  </div>
+
+  <!-- Trajanje -->
+  <div class="field">
+    <label>Trajanje min:</label>
+    <input type="number" [(ngModel)]="durationMin" name="durationMin" />
+  </div>
+  <div class="field">
+    <label>Trajanje max:</label>
+    <input type="number" [(ngModel)]="durationMax" name="durationMax" />
+  </div>
+
+  <!-- Režiser (dropdown) -->
+  <div class="field">
+    <label>Režiser:</label>
+    <select [(ngModel)]="selectedDirector" name="selectedDirector">
+      <option value="">Svi</option>
+      <option *ngFor="let d of directors" [value]="d">{{ d }}</option>
+    </select>
+  </div>
+
+  <!-- Glumac (dropdown) -->
+  <div class="field">
+    <label>Glumac:</label>
+    <select [(ngModel)]="selectedActor" name="selectedActor">
+      <option value="">Svi</option>
+      <option *ngFor="let a of actors" [value]="a">{{ a }}</option>
+    </select>
+  </div>
+
+  <!-- Datumi -->
+  <div class="field">
+    <label>Datum izlaska:</label>
+    <input type="date" [(ngModel)]="releaseDate" name="releaseDate" />
+  </div>
+  <div class="field">
+    <label>Datum projekcije:</label>
+    <input type="date" [(ngModel)]="projectionDate" name="projectionDate" />
+  </div>
+
+  <!-- Cena -->
+  <div class="field">
+    <label>Cena min:</label>
+    <input type="number" [(ngModel)]="priceMin" name="priceMin" />
+  </div>
+  <div class="field">
+    <label>Cena max:</label>
+    <input type="number" [(ngModel)]="priceMax" name="priceMax" />
+  </div>
+
+  <!-- Ocena -->
+  <div class="field">
+    <label>Minimalna ocena:</label>
+    <input type="number" min="1" max="5" [(ngModel)]="reviewRating" name="reviewRating" />
+  </div>
+
+  <button type="submit">Pretraži</button>
+  <button type="button" (click)="resetFilters()">Resetuj filtere</button>
+</form>
+
+<h2>Rezultati pretrage</h2>
+
+<div class="movies-container">
+  <div class="movie-card" *ngFor="let movie of results">
+    <h3>{{ movie.title }}</h3>
+    <img [src]="movie.imageUrl" alt="{{ movie.title }}" class="movie-poster" />
+    <p><strong>Opis:</strong> {{ movie.description }}</p>
+    <p><strong>Žanr:</strong> {{ movie.genre }}</p>
+    <p><strong>Trajanje:</strong> {{ movie.duration }} min</p>
+    <p><strong>Režiser:</strong> {{ movie.director }}</p>
+    <p><strong>Glumci:</strong> {{ movie.actors.join(', ') }}</p>
+    <p><strong>Datum izlaska:</strong> {{ movie.releaseDate | date }}</p>
+
+    <div class="projections" *ngIf="movie.projections?.length">
+      <h4>Projekcije:</h4>
+      <ul>
+        <li *ngFor="let p of movie.projections">
+          📅 {{ p.dateTime | date:'short' }} – 💵 {{ p.price }} RSD – 📌 Status: {{ p.status }}
+        </li>
+      </ul>
+    </div>
+
+    <div class="reviews" *ngIf="movie.reviews?.length">
+      <h4>Recenzije:</h4>
+      <div *ngFor="let r of movie.reviews">
+        <strong>{{r.userName}}</strong> ({{r.date}}) 
+        <span *ngFor="let star of [].constructor(r.rating)">★</span>
+        <span *ngFor="let star of [].constructor(5 - r.rating)">☆</span>
+        <p>{{r.comment}}</p>
+      </div>
+    </div>
+  </div>
+</div>
